@@ -1,0 +1,112 @@
+{
+    "medicines": [
+        {
+            "id": "MED-TUJ3",
+            "name": "Dolo - 650",
+            "batch": "B1234",
+            "quantity": 11,
+            "mrp": 67.03,
+            "expiry": "2027-12-02",
+            "added_on": "2026-12-12 14:41:26"
+        },
+        {
+            "id": "MED-EA9X",
+            "name": "Pantop-D",
+            "batch": "B2311",
+            "quantity": 5,
+            "mrp": 120.09,
+            "expiry": "2028-12-12",
+            "added_on": "2026-12-12 15:29:48"
+        },
+        {
+            "id": "MED-3MQY",
+            "name": "Levocet - M",
+            "batch": "B9876",
+            "quantity": 8,
+            "mrp": 76.89,
+            "expiry": "2028-12-06",
+            "added_on": "2026-12-13 08:57:21"
+        },
+        {
+            "id": "MED-OT18",
+            "name": "Gepride M2",
+            "batch": "B0008",
+            "quantity": 30,
+            "mrp": 123.12,
+            "expiry": "2029-11-30",
+            "added_on": "2026-12-13 13:25:21"
+        },
+        {
+            "id": "MED-GFPV",
+            "name": "Calpol-650",
+            "batch": "B0007",
+            "quantity": 15,
+            "mrp": 25.4,
+            "expiry": "2026-12-31",
+            "added_on": "2026-12-13 13:33:20"
+        },
+        {
+            "id": "MED-HCJ6",
+            "name": "Pantop-D",
+            "batch": "B0098",
+            "quantity": 20,
+            "mrp": 118.09,
+            "expiry": "2026-12-20",
+            "added_on": "2026-12-13 14:57:33"
+        }
+    ],
+    "customers": [
+        {
+            "id": "CUS-WXQA",
+            "name": "Aditya Raj",
+            "phone": "8271989114",
+            "purchases": [
+                {
+                    "medicine": "Levocet - M",
+                    "batch": "B9876",
+                    "quantity": 1,
+                    "MRP": 76.89,
+                    "Paid": 69.2,
+                    "date": "2026-12-13 09:57:15"
+                },
+                {
+                    "medicine": "Gepride M2",
+                    "batch": "B0008",
+                    "quantity": 5,
+                    "MRP": 123.12,
+                    "Paid": 523.26,
+                    "date": "2026-12-13 13:27:34"
+                },
+                {
+                    "medicine": "Calpol-650",
+                    "batch": "B0007",
+                    "quantity": 5,
+                    "MRP": 25.4,
+                    "Paid": 120.65,
+                    "date": "2026-12-13 13:37:00"
+                }
+            ]
+        },
+        {
+            "id": "CUS-TAWI",
+            "name": "Bobby",
+            "phone": "8102114205",
+            "purchases": []
+        },
+        {
+            "id": "CUS-ZFLG",
+            "name": "Piyush",
+            "phone": "816252881728",
+            "purchases": [
+                {
+                    "medicine": "Levocet - M",
+                    "batch": "B9876",
+                    "quantity": 7,
+                    "MRP": 76.89,
+                    "Paid": 508.63,
+                    "date": "2026-12-13 14:47:03"
+                }
+            ]
+        }
+    ]
+}
