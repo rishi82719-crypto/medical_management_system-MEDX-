@@ -1,141 +1,174 @@
-🩺 MEDX
+# 🩺 MEDX
 
-A Red & Green smart pharmacy console built with Streamlit, featuring a high-definition cursor-interactive 3D stage and JSON-backed inventory, FEFO billing, expiry tracking, and customer purchase reports.
+**A Red & Green smart pharmacy console built with Streamlit, featuring a high-definition cursor-interactive 3D stage (capsule, tablet, and syrup bottle) and JSON-backed inventory, FEFO billing, expiry tracking, and customer purchase reports.**
 
-Overview
+**Live App:** https://medx-pharmacy-rishi-aditya.streamlit.app/
 
-MEDX transforms a terminal-based medical store manager into a modern, sidebar-driven pharmacy dashboard. It keeps 100% compatibility with medical.json while adding a cursor-driven 3D WebGL showcase—featuring a glossy red-and-green capsule, an emerald-rimmed tablet with an embossed red cross, and a glass syrup bottle—that tilts, illuminates, orbits, and spins directly in response to your mouse.
+## Overview
 
-Key Features
+**MEDX** upgrades a 12-feature terminal medical store system into a clean, sidebar-driven **Streamlit** web application while keeping full compatibility with `medical.json`. On the main counter, a cursor-reactive 3D WebGL stage lets you move your mouse to tilt, illuminate, orbit, and spin a glossy red-and-green capsule, an emerald-rimmed tablet, and a glass syrup bottle—with live stock inspection on click.
 
-Cursor-Driven 3D Pharmacy Stage: Move your cursor to tilt and illuminate the 3D capsule, tablet, and syrup bottle, drag to orbit, scroll to zoom, and click any model to spin it and inspect live matching stock counts from medical.json (includes an automatic HiDPI Canvas fallback when offline).
+## Tech Stack
 
-Point of Sale & FEFO Billing: Dispense medicines sorted automatically by nearest expiry date first (First Expired, First Out), apply discounts up to 20%, link sales to registered customers, and preview or download formatted .txt bills.
+| Layer | Technology | Purpose |
+| :--- | :--- | :--- |
+| **UI Framework** | Streamlit | Sidebar navigation, forms, tables, metrics, and `.txt` downloads |
+| **3D Cursor Stage** | Three.js (WebGL) + HTML5 Canvas fallback | High-definition cursor-driven capsule, tablet, and syrup models |
+| **Backend Logic** | Python (`datetime`, `pathlib`, `json`) | Batch validation, FEFO sorting, discount billing, and reports |
+| **Database** | `medical.json` | Lightweight local JSON storage for medicines and customers |
 
-Inventory & Batch Stock Control: Add new medicine batches, automatically merge quantities for existing name + batch combinations (with expiry-mismatch protection and optional MRP updates), restock active batches, and safely delete batches with confirmation.
+## All 12 Modules — Streamlit UI Examples
 
-Expiry Watch: Instantly separate expired batches from near-expiry stock (expiring within 30 days) with live Red & Green pulse alerts on the main counter.
+Every operation from the original terminal system is built into the MEDX Streamlit sidebar workspaces.
 
-Customer Hub & Reports: Register customers by phone number, inspect full purchase histories and total spend, and save or download formatted customer_<phone>.txt purchase reports.
+### 1. Add Medicine (`➕ Add / Restock / Delete`)
 
-One-Click Sample Data: Populate realistic sample medicines and customer profiles from the sidebar to explore every workspace immediately.
+Fill in the **Add New Medicine** form and click **Add Medicine**. If the same medicine name and batch already exist with the same expiry date, MEDX automatically merges the stock (and optionally updates the MRP).
 
-Workspace Pages
+- **Example Input:** Name: `Paracetamol 500mg Tablet` | Batch: `PCM-201` | Quantity: `120` | MRP: `32.00` | Expiry: `2027-11-18`
+- **UI Result:** Toast confirmation `Medicine 'Paracetamol 500mg Tablet' added successfully (ID: MED-A1B2).`
 
-Workspace
+### 2. List All Medicines (`📦 Inventory`)
 
-What You Can Do
+Displays the complete pharmacy stock in an interactive Streamlit table with live status badges (`🟢 In Stock`, `🟠 Near Expiry (<=30d)`, `🔴 Expired`, `🔴 Out of Stock`).
 
-🏥 Counter & POS
+| ID | Name | Batch | Quantity | MRP | Expiry | Status |
+| :--- | :--- | :--- | :---: | :---: | :--- | :--- |
+| `MED-A1B2` | Paracetamol 500mg Tablet | `PCM-201` | 120 | 32.00 | 2027-11-18 | 🟢 In Stock |
+| `MED-C3D4` | Benadryl Cough Syrup 100ml | `SYR-882` | 40 | 145.00 | 2026-12-31 | 🟠 Near Expiry (<=30d) |
 
-Interact with the 3D cursor stage, monitor live stock/expiry pulse cards, dispense medicines, and generate bills
+### 3. Search Medicine (`📦 Inventory`)
 
-📦 Inventory
+Type any keyword (medicine name, batch number, or ID) into the search bar. Matching batches filter live and sort automatically by **nearest expiry date first**.
 
-View all medicine batches with status badges and search by name, batch number, or ID (sorted by nearest expiry)
+- **Example Search:** `para`
+- **UI Result:** Instantly returns `Paracetamol 500mg Tablet (PCM-201)` ordered with the earliest-expiring batch at the top.
 
-➕ Add / Restock / Delete
+### 4. Sell Medicine (`🏥 Counter & POS`)
 
-Register new batches, add stock to non-expired batches, update MRP, or delete batches
+Uses **FEFO (First Expired, First Out)** so only non-expired, in-stock batches appear, ordered by nearest expiry. Choose a batch, set quantity and discount (`0%–20%`), optionally link a registered customer, and click **Complete Sale & Print Bill**.
 
-⚠️ Expiry Watch
+- **Example Input:** Batch: `Paracetamol 500mg Tablet (PCM-201)` | Quantity: `5` | Discount: `10%` | Customer: `Aarav Sharma (9876543210)`
+- **Generated Bill (displayed & downloadable as `.txt`):**
 
-Review expired medicines and batches expiring within the next 30 days side by side
+```text
+------------- BILL -------------
+Medicine : Paracetamol 500mg Tablet
+Batch    : PCM-201
+Quantity : 5
+MRP      : 32.00
+Subtotal : 160.00
+Discount : 10.0% (-16.00)
+--------------------------------
+Total    : 144.00
+--------------------------------
+-----Thank You For Shopping-----
+-------Keep Visiting Us---------
+Customer : Aarav Sharma (9876543210)
+```
 
-👥 Customer Hub
+### 5. Show Expired Medicines (`⚠️ Expiry Watch`)
 
-Register customers, browse the directory, inspect purchase history, and export .txt customer reports
+Lists every batch whose expiry date is today or earlier under **🔴 Expired Medicines**, preventing accidental dispensing.
 
-Tech Stack
+- **Example Output:** `MED-Z9K1 | Cough Relief Drops | Batch CRD-09 | Qty: 8 | MRP: 60.00 | Expiry: 2026-11-30`
 
-Layer
+### 6. Show Near-Expiry Medicines (`⚠️ Expiry Watch`)
 
-Technology
+Displays all active batches expiring within the **next 30 days** under **🟠 Near-Expiry (Next 30 Days)**, sorted from soonest to latest.
 
-Purpose
+- **Example Output:** `MED-C3D4 | Benadryl Cough Syrup 100ml | Batch SYR-882 | Qty: 40 | MRP: 145.00 | Expiry: 2026-12-31`
 
-Frontend & App
+### 7. Update Stock (`➕ Add / Restock / Delete`)
 
-Streamlit
+Select any non-expired batch from the dropdown, enter the quantity to add, optionally toggle **Update MRP?**, and submit. Expired batches are automatically blocked from restocking.
 
-Multi-page sidebar console, forms, data tables, and downloads
+- **Example Input:** Batch: `Paracetamol 500mg Tablet (PCM-201)` | Add Quantity: `30` | New MRP: `35.00`
+- **UI Result:** `Stock updated for 'Paracetamol 500mg Tablet' (Batch PCM-201). New quantity: 145.`
 
-3D Interaction
+### 8. Delete Medicine (`➕ Add / Restock / Delete`)
 
-Three.js (WebGL) + HTML5 Canvas fallback
+Select a batch under **Delete Medicine Batch**, check the confirmation box, and click **Delete Batch** to permanently remove it from `medical.json`.
 
-High-definition cursor-reactive 3D capsule, tablet, and syrup models
+- **Example Input:** Select `Benadryl Cough Syrup 100ml (Batch SYR-882)` → Check confirmation → Click **Delete Batch**
+- **UI Result:** Toast confirmation `Deleted 'Benadryl Cough Syrup 100ml' (Batch SYR-882) successfully!`
 
-Backend Logic
+### 9. Add Customer (`👥 Customer Hub`)
 
-Python (datetime, pathlib, json)
+Register a new customer using their name and numeric phone number. Duplicate phone numbers are automatically prevented.
 
-Batch validation, FEFO sorting, billing, and report generation
+- **Example Input:** Name: `Aarav Sharma` | Phone: `9876543210`
+- **UI Result:** `Customer 'Aarav Sharma' added successfully (ID: CUS-X9Y8).`
 
-Persistence
+### 10. List Customers (`👥 Customer Hub`)
 
-medical.json
+Displays all registered customers in the **Customer Directory** table alongside their total purchase count.
 
-Lightweight local JSON storage shared with the CLI version
+| ID | Name | Phone | Purchases |
+| :--- | :--- | :--- | :---: |
+| `CUS-X9Y8` | Aarav Sharma | `9876543210` | 2 |
+| `CUS-M4P2` | Priya Verma | `9123456789` | 1 |
 
-Quick Start
+### 11. View Customer (`👥 Customer Hub`)
 
-1. Clone the repository
+Select any customer from the dropdown to inspect their **Customer ID**, **Total Purchases**, **Total Spent**, and complete purchase history table.
 
-git clone <your-repo-url>
-cd <your-repo-folder>
+- **Example Selection:** `Aarav Sharma (9876543210) — CUS-X9Y8`
+- **UI Result:** Metric cards (`Total Purchases: 1` | `Total Spent: 144.00`) + itemized purchase history table.
 
+### 12. Print Customer Details (`👥 Customer Hub`)
 
-2. Install dependencies
+Generates a formatted purchase report that you can preview inside Streamlit, save directly to disk as `customer_<phone>.txt`, or download with one click.
 
-pip install streamlit
+```text
+======================================================================
+MEDX PHARMACY - CUSTOMER PURCHASE REPORT
+Generated on : 2026-12-13 15:48:00
+======================================================================
+Customer ID  : CUS-X9Y8
+Name         : Aarav Sharma
+Phone        : 9876543210
+---------------------------------------------------------------------------
+Date                 Medicine             Batch      Qty   MRP        Paid
+---------------------------------------------------------------------------
+2026-12-13 15:42:10  Paracetamol 500mg T  PCM-201    5     32.00      144.00
+---------------------------------------------------------------------------
+Total purchases: 1    Total spent: 144.00
+======================================================================
+```
 
+## Quick Start (Run Locally)
 
-3. Launch MEDX
+### 1. Clone the repository
 
-streamlit run medical_app.py
+```bash
+git clone [https://github.com/rishi82719-crypto/medical_management_system-MEDX-.git](https://github.com/rishi82719-crypto/medical_management_system-MEDX-.git)
+cd medical_management_system-MEDX-
+```
 
+### 2. Install dependencies
 
-Open the local URL shown in your terminal (usually http://localhost:8501). If medical.json is empty, click Load Sample Pharmacy Data in the sidebar to populate demo batches and customers.
+```bash
+pip install -r requirements.txt
+```
 
-Project Structure
+### 3. Run the app
 
-.
-├── medical_app.py          # MEDX Streamlit web console & 3D cursor stage
-├── medical.json            # Auto-created local JSON database for medicines & customers
+```bash
+streamlit run final.py
+```
+
+Open the local URL printed in your terminal (usually `http://localhost:8501`). If `medical.json` is empty, click **Load Sample Pharmacy Data** in the sidebar to populate demo batches and customers.
+
+## Project Structure
+
+```text
+medical_management_system-MEDX-/
+├── final.py                # MEDX Streamlit UI & 3D cursor stage
+├── medical_management.py   # Original terminal-based CLI version
+├── medical.json            # Local JSON database for medicines & customers
+├── requirements.txt        # Python dependencies
 ├── customer_<phone>.txt    # Generated customer purchase reports (on export)
 └── README.md               # Project documentation
+```
 
-
-Data Schema (medical.json)
-
-{
-  "medicines": [
-     {
-      "id": "MED-A1B2",
-      "name": "Paracetamol 500mg Tablet",
-      "batch": "PCM-201",
-      "quantity": 120,
-      "mrp": 32.0,
-      "expiry": "2027-11-18",
-      "added_on": "2026-12-13 14:30:00"
-    }
-  ],
-  "customers": [
-    {
-      "id": "CUS-X9Y8",
-      "name": "Aarav Sharma",
-      "phone": "9876543210",
-      "purchases": [
-        {
-          "medicine": "Paracetamol 500mg Tablet",
-          "batch": "PCM-201",
-          "quantity": 2,
-          "MRP": 32.0,
-          "Paid": 64.0,
-          "date": "2026-12-13 14:45:00"
-        }
-      ]
-    }
-  ]
-}
